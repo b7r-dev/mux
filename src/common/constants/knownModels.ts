@@ -4,7 +4,7 @@
 
 import { formatModelDisplayName } from "../utils/ai/modelDisplay";
 
-type ModelProvider = "anthropic" | "openai" | "google" | "xai";
+type ModelProvider = "anthropic" | "openai" | "google" | "xai" | "opencode-zen";
 
 interface KnownModelDefinition {
   /** Provider identifier used by SDK factories */
@@ -116,6 +116,39 @@ const MODEL_DEFINITIONS = {
     provider: "xai",
     providerModelId: "grok-code-fast-1",
     aliases: ["grok-code"],
+  },
+  // OpenCode Zen models
+  // See https://opencode.ai/docs/zen
+  ZEN_GPT_52_CODEX: {
+    provider: "opencode-zen",
+    providerModelId: "gpt-5.2-codex",
+    aliases: ["zen-codex"],
+    warm: true,
+  },
+  ZEN_SONNET: {
+    provider: "opencode-zen",
+    providerModelId: "claude-sonnet-4-6",
+    aliases: ["zen-sonnet"],
+  },
+  ZEN_OPUS: {
+    provider: "opencode-zen",
+    providerModelId: "claude-opus-4-6",
+    aliases: ["zen-opus"],
+  },
+  ZEN_HAIKU: {
+    provider: "opencode-zen",
+    providerModelId: "claude-haiku-4-5",
+    aliases: ["zen-haiku"],
+  },
+  ZEN_GEMINI_31_PRO: {
+    provider: "opencode-zen",
+    providerModelId: "gemini-3.1-pro",
+    aliases: ["zen-gemini"],
+  },
+  ZEN_BIG_PICKLE: {
+    provider: "opencode-zen",
+    providerModelId: "big-pickle",
+    aliases: ["big-pickle"],
   },
 } as const satisfies Record<string, KnownModelDefinition>;
 

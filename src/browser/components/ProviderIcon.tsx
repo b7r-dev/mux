@@ -8,6 +8,7 @@ import OllamaIcon from "@/browser/assets/icons/ollama.svg?react";
 import DeepSeekIcon from "@/browser/assets/icons/deepseek.svg?react";
 import AWSIcon from "@/browser/assets/icons/aws.svg?react";
 import GitHubIcon from "@/browser/assets/icons/github.svg?react";
+import OpenCodeIcon from "@/browser/assets/icons/opencode.svg?react";
 import { GatewayIcon } from "@/browser/components/icons/GatewayIcon";
 import {
   PROVIDER_DEFINITIONS,
@@ -31,6 +32,7 @@ const PROVIDER_ICONS: Partial<Record<ProviderName, React.FC>> = {
   ollama: OllamaIcon,
   "mux-gateway": GatewayIcon,
   "github-copilot": GitHubIcon,
+  "opencode-zen": OpenCodeIcon,
 };
 
 /**

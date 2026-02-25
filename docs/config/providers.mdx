@@ -27,6 +27,7 @@ Most providers only need an API key. The UI handles validation and shows which p
 | **Ollama**         | Local models                | [ollama.com](https://ollama.com/) (no key needed)       |
 | **Bedrock**        | Claude via AWS              | AWS Console                                             |
 | **GitHub Copilot** | GPT-4o, Claude Sonnet, etc. | [GitHub Copilot](https://github.com/features/copilot)   |
+| **OpenCode Zen**   | GPT-5, Claude, Gemini, etc. | [opencode.ai/auth](https://opencode.ai/auth)            |
 
 ## Environment Variables
 
@@ -65,6 +66,27 @@ Azure OpenAI env vars configure the OpenAI provider with Azure backend.
 </details>
 
 {/* END PROVIDER_ENV_VARS */}
+
+## OpenCode Zen
+
+OpenCode Zen is a curated list of models tested and verified by the OpenCode team. It provides access to GPT, Claude, Gemini, and other models through a unified API.
+
+1. Sign up at [opencode.ai/auth](https://opencode.ai/auth)
+2. Add billing details and create an API key
+3. Enter your API key in Settings → Providers → OpenCode Zen
+
+### Available Models
+
+| Model               | Type   | Description               |
+| ------------------- | ------ | ------------------------- |
+| `gpt-5.2-codex`     | GPT    | Latest GPT-5 Codex model  |
+| `claude-sonnet-4-6` | Claude | Balanced performance      |
+| `claude-opus-4-6`   | Claude | Most capable              |
+| `claude-haiku-4-5`  | Claude | Fast and affordable       |
+| `gemini-3.1-pro`    | Gemini | Google's flagship model   |
+| `big-pickle`        | Other  | Free model (limited time) |
+
+Use `/model opencode-zen:gpt-5.2-codex` to select a model.
 
 ## Advanced: Manual Configuration
 

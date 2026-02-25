@@ -1223,9 +1223,46 @@ export class ProviderModelFactory {
         return Ok(provider.chatModel(modelId));
       }
 
+      // OpenCode Zen — routes to different endpoints based on model type
+      if (providerName === "opencode-zen") {
+        const creds = resolveProviderCredentials("opencode-zen" as ProviderName, providerConfig);
+        if (!creds.isConfigured) {
+          return Err({ type: "api_key_not_found", provider: providerName });
+        }
+
+        const { createOpenAICompatible } = await PROVIDER_REGISTRY["opencode-zen"]();
+
+        // Route to different endpoints based on model type
+        // See https://opencode.ai/docs/zen
+        const baseURL = providerConfig.baseURL ?? "https://opencode.ai/zen";
+        let effectiveBaseURL: string;
+
+        if (modelId.startsWith("gpt-") || modelId.startsWith("big-pickle")) {
+          // GPT models and Big Pickle use Responses API
+          effectiveBaseURL = `${baseURL}/v1/responses`;
+        } else if (modelId.startsWith("claude-")) {
+          // Claude models use Anthropic Messages API
+          effectiveBaseURL = `${baseURL}/v1/messages`;
+        } else if (modelId.startsWith("gemini-")) {
+          // Gemini models use Google API
+          effectiveBaseURL = `${baseURL}/v1/models/${modelId}`;
+        } else {
+          // Other models (MiniMax, GLM, Kimi, Qwen) use Chat Completions API
+          effectiveBaseURL = `${baseURL}/v1/chat/completions`;
+        }
+
+        const provider = createOpenAICompatible({
+          name: "opencode-zen",
+          baseURL: effectiveBaseURL,
+          apiKey: creds.apiKey,
+          fetch: getProviderFetch(providerConfig),
+        });
+        return Ok(provider.chatModel(modelId));
+      }
+
       // Generic handler for simple providers (standard API key + factory pattern)
       // Providers with custom logic (anthropic, openai, xai, ollama, openrouter, bedrock, mux-gateway,
-      // github-copilot) are handled explicitly above. New providers using the standard pattern need
+      // github-copilot, opencode-zen) are handled explicitly above. New providers using the standard pattern need
       // only be added to PROVIDER_DEFINITIONS - no code changes required here.
       const providerDef = PROVIDER_DEFINITIONS[providerName as ProviderName];
       if (providerDef) {
